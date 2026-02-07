@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cream/Beige background like the design */
+  --background: #FFF8E7;
+  --foreground: #1a1a1a;
+  
+  /* Teal-Green primary color (from cards) */
+  --primary: #0D5C63;
+  --primary-light: #0F7178;
+  --primary-dark: #0A474D;
+  
+  /* Yellow accent color */
+  --accent: #FFD93D;
+  --accent-light: #FFE066;
+  --accent-dark: #F5C518;
+  
+  /* Neutral colors */
+  --cream: #FFF8E7;
+  --cream-dark: #F5EDDC;
+  --white: #FFFFFF;
 }
 
 @theme inline {
@@ -10,17 +26,83 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  
+  /* Custom color palette matching the design */
+  --color-primary-50: #E6F4F5;
+  --color-primary-100: #CCE9EB;
+  --color-primary-200: #99D3D7;
+  --color-primary-300: #66BDC3;
+  --color-primary-400: #33A7AF;
+  --color-primary-500: #0D5C63;
+  --color-primary-600: #0A474D;
+  --color-primary-700: #083539;
+  --color-primary-800: #052326;
+  --color-primary-900: #031213;
+  
+  --color-accent-50: #FFFCF0;
+  --color-accent-100: #FFF9E1;
+  --color-accent-200: #FFF3C3;
+  --color-accent-300: #FFEDA5;
+  --color-accent-400: #FFE387;
+  --color-accent-500: #FFD93D;
+  --color-accent-600: #F5C518;
+  --color-accent-700: #D9A800;
+  --color-accent-800: #A68200;
+  --color-accent-900: #735B00;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.5s ease-out;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
