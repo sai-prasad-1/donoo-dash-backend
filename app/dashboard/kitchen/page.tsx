@@ -58,10 +58,10 @@ async function getTodayOrders() {
 export default async function KitchenDashboard() {
   const orders = await getTodayOrders();
 
-  const pending = orders.filter(o => o.status === 'pending' || (o.status === 'confirmed' && o.checklistStatus === 'pending'));
-  const inProgress = orders.filter(o => o.status === 'preparing' || o.checklistStatus === 'in-progress');
-  const completed = orders.filter(o => o.status === 'packed');
-  const delivered = orders.filter(o => o.status === 'delivered');
+  const pending = orders.filter((o: any) => o.status === 'pending' || (o.status === 'confirmed' && o.checklistStatus === 'pending'));
+  const inProgress = orders.filter((o: any) => o.status === 'preparing' || o.checklistStatus === 'in-progress');
+  const completed = orders.filter((o: any) => o.status === 'packed');
+  const delivered = orders.filter((o: any) => o.status === 'delivered');
 
   return (
     <div className="space-y-8">
